@@ -1,0 +1,125 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: microservices_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: user
+      RABBITMQ_DEFAULT_PASS: password
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - backend
+
+  discovery:
+    build: ./discovery-service/discovery-service
+    container_name: discovery
+    ports:
+      - "4000:4000"
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4000/services"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+
+  auth-service:
+    build: ./auth-service/auth-service
+    container_name: auth-service
+    ports:
+      - "5005:5005"
+    environment:
+      DATABASE_URL: "postgresql://user:password@postgres:5432/microservices_db?schema=public"
+      JWT_SECRET: "supersecret"
+      DISCOVERY_URL: "http://discovery:4000/register"
+      SERVICE_NAME: "auth-service"
+      SERVICE_URL: "http://auth-service:5005"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      discovery:
+        condition: service_started
+    networks:
+      - backend
+
+  order-service:
+    build: ./order-service/order-service
+    container_name: order-service
+    ports:
+      - "6000:6000"
+    environment:
+      SERVICE_NAME: "order-service"
+      SERVICE_URL: "http://order-service:6000"
+      DISCOVERY_URL: "http://discovery:4000/register"
+      RABBITMQ_HOST: "rabbitmq"
+    depends_on:
+      rabbitmq:
+        condition: service_started
+      discovery:
+        condition: service_started
+    networks:
+      - backend
+
+  notification-service:
+    build: ./notification-service/notification-service
+    container_name: notification-service
+    environment:
+      SERVICE_NAME: "notification-service"
+      SERVICE_URL: "http://notification-service:7000"
+      DISCOVERY_URL: "http://discovery:4000/register"
+      RABBITMQ_HOST: "rabbitmq"
+    depends_on:
+      rabbitmq:
+        condition: service_started
+      discovery:
+        condition: service_healthy
+    networks:
+      - backend
+
+
+  gateway:
+    build: ./gateway
+    container_name: gateway
+    ports:
+      - "3000:3000"
+    environment:
+      DISCOVERY_URL: "http://discovery:4000/services"
+    depends_on:
+      discovery:
+        condition: service_healthy
+      auth-service:
+        condition: service_started
+      order-service:
+        condition: service_started
+    networks:
+      - backend
+
+
+networks:
+  backend: {}
+
+volumes:
+  postgres_data: {}

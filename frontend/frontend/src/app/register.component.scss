@@ -1,0 +1,78 @@
+/* Центрируем форму на странице */
+.container {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+/* Карточка */
+.card {
+  width: 380px;
+  padding: 30px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Заголовок */
+h2 {
+  text-align: center;
+  color: #222;
+  margin-bottom: 25px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* Лейблы */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Поля ввода */
+input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  border: 1px solid #cdd3dd;
+  border-radius: 6px;
+  font-size: 15px;
+  background: #eef3ff;
+  transition: border-color 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: #4a90ff;
+    background: #f7faff;
+  }
+}
+
+/* Кнопка */
+button {
+  width: 100%;
+  padding: 12px;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: #005fcc;
+  }
+}
+
+/* Сообщение */
+.message {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #007bff;
+}

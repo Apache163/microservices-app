@@ -1,0 +1,83 @@
+.orders-container {
+  max-width: 420px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 14px;
+  color: #2b2d42;
+}
+
+.form-card {
+  background: #f8f9fa;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 32px;
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin: 12px 0 6px;
+  color: #2b2d42;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #2b2d42;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #3c3f58;
+}
+
+.message {
+  margin-top: 10px;
+  color: #4a7a31;
+  font-size: 14px;
+}
+
+.list-title {
+  margin-top: 32px;
+}
+
+.orders-list {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 6px;
+  border-bottom: 1px solid #eee;
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
+.empty {
+  margin-top: 10px;
+  color: #888;
+}

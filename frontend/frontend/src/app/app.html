@@ -1,0 +1,20 @@
+<nav class="navbar">
+  <div class="nav-left">
+    <span class="logo">Microservices App</span>
+  </div>
+
+  <div class="nav-right">
+    <button (click)="goTo('auth/login')">Login</button>
+    <button (click)="goTo('auth/register')">Register</button>
+    <button (click)="goTo('profile')">Profile</button>
+    <button (click)="goTo('orders')">Orders</button>
+    <button (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- сообщение если пользователь пытается зайти в защищённые страницы -->
+<div class="notice" *ngIf="notice">{{ notice }}</div>
+
+<main class="content">
+  <router-outlet></router-outlet>
+</main>

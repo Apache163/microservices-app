@@ -1,0 +1,15 @@
+<div class="form-container">
+  <h2>Login</h2>
+
+  <label>Email</label>
+  <input [(ngModel)]="email" type="email" placeholder="Enter your email" />
+
+  <label>Password</label>
+  <input [(ngModel)]="password"
+         type="password"
+         placeholder="Enter your password" />
+
+  <button (click)="login()">Login</button>
+
+  <p class="message">{{ message }}</p>
+</div>

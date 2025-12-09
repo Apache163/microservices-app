@@ -1,0 +1,16 @@
+<div class="container">
+  <h2>Profile</h2>
+
+  <!-- 🔥 Если не авторизован -->
+  <div *ngIf="!isLoggedIn()" class="unauthorized">
+    Вы не авторизованы.
+  </div>
+
+  <!-- 🔥 Если авторизован — показываем профиль -->
+  <div *ngIf="isLoggedIn()">
+    <p><strong>Email:</strong> {{ profile?.email }}</p>
+    <p><strong>User ID:</strong> {{ profile?.userId }}</p>
+
+    <div *ngIf="loading">Загрузка профиля...</div>
+  </div>
+</div>

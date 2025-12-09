@@ -1,0 +1,21 @@
+<div class="container">
+  <h2>Create Order</h2>
+
+  <!-- 🔥 Если не авторизован -->
+  <div *ngIf="!isLoggedIn()" class="unauthorized">
+    Вы не авторизованы.
+  </div>
+
+  <!-- 🔥 Если авторизован — форма создания заказа -->
+  <form *ngIf="isLoggedIn()" (ngSubmit)="create()">
+    <label>Товар</label>
+    <input [(ngModel)]="product" name="product" />
+
+    <label>Цена</label>
+    <input [(ngModel)]="price" name="price" type="number" />
+
+    <button type="submit">Создать заказ</button>
+  </form>
+
+  <div *ngIf="message" class="message">{{ message }}</div>
+</div>

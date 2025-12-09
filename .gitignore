@@ -1,0 +1,76 @@
+# -----------------------
+# Angular / Frontend
+# -----------------------
+**/frontend/**/dist/
+**/frontend/**/node_modules/
+**/frontend/**/.angular/
+**/frontend/**/.angular/cache/
+**/frontend/**/.sass-cache/
+**/frontend/**/.vscode/
+**/frontend/**/coverage/
+**/frontend/**/temp/
+**/frontend/**/tmp/
+**/frontend/**/out-tsc/
+**/frontend/**/.eslintcache
+
+# Environment files
+**/frontend/**/src/environments/environment.ts
+**/frontend/**/src/environments/environment.prod.ts
+
+# Angular build artifacts
+**/frontend/**/.browserlistrc
+**/frontend/**/*.ngsummary.json
+**/frontend/**/*.ngfactory.json
+
+# -----------------------
+# NestJS / Backend services
+# -----------------------
+**/node_modules/
+**/dist/
+**/.env
+**/*.env
+**/.vscode/
+**/.idea/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# -----------------------
+# Prisma
+# -----------------------
+**/prisma/dev.db
+**/prisma/dev.db-journal
+**/prisma/migrations/*/README.md
+
+# -----------------------
+# Docker
+# -----------------------
+postgres_data/
+rabbitmq_data/
+docker-data/
+**/docker-entrypoint-initdb.d/
+
+# -----------------------
+# Python venv (if exists)
+# -----------------------
+venv/
+**/venv/
+
+# -----------------------
+# MacOS
+# -----------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# -----------------------
+# Misc
+# -----------------------
+Thumbs.db
+.cache/
+temp/
+tmp/
